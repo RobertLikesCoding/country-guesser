@@ -82,10 +82,16 @@ export function useCountries(list = countriesList) {
     }
   }
 
+  function getCountryCount() {
+    const countries = Object.values(remainingCountriesList);
+    return countries.flat().length;
+  }
+
   return {
     getCountryOptions,
     updateRemainingCountries,
     resetRemainingCountries,
     setSolutionIndex,
+    getCountryCount,
   };
 }

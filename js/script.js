@@ -7,6 +7,7 @@ const {
   updateRemainingCountries,
   resetRemainingCountries,
   setSolutionIndex,
+  getCountryCount,
 } = useCountries();
 
 const scoreDisplay = document.getElementById("score");
@@ -21,6 +22,7 @@ const gameScreen = document.getElementById("game-screen");
 const endScreen = document.getElementById("end-screen");
 const scoreSection = document.getElementById("score-section");
 const highscoreSection = document.getElementById("highscore-section");
+const countriesCounter = document.getElementById("countries-counter");
 
 let score = 0;
 let lives = 3;
@@ -157,6 +159,7 @@ function initializeRound() {
   });
 
   flagElement.textContent = countryOptions[countryToGuessIndex].country.flag;
+  countriesCounter.textContent = `Countries left: ${getCountryCount()}`;
 }
 
 function handleCountrySelection(event, countryOptions) {
@@ -174,10 +177,9 @@ function handleCountrySelection(event, countryOptions) {
 
 function saveScoreToLocalStorage() {
   const highscore = window.localStorage.getItem("highscore");
+  !highscore && window.localStorage.setItem("highscore", score);
 
-  if (highscore && highscore <= score) {
-    window.localStorage.setItem("highscore", score);
-  } else {
+  if (score > highscore) {
     window.localStorage.setItem("highscore", score);
   }
 }
