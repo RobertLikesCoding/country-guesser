@@ -20,6 +20,7 @@ const startScreen = document.getElementById("start-screen");
 const gameScreen = document.getElementById("game-screen");
 const endScreen = document.getElementById("end-screen");
 const scoreSection = document.getElementById("score-section");
+const highscoreSection = document.getElementById("highscore-section");
 
 let score = 0;
 let lives = 3;
@@ -37,6 +38,11 @@ nextRoundButton.addEventListener("click", () => {
   startNextRound();
 });
 startButton.addEventListener("click", () => {
+  const highscore = window.localStorage.getItem("highscore");
+  if (highscore) {
+    highscoreSection.querySelector("small").textContent =
+      `Personal Highscore: ${highscore}`;
+  }
   endScreen.classList.add("hidden");
   nextRoundButton.hidden = true;
   optionButtons.forEach((btn) => {
@@ -125,6 +131,7 @@ function gameOver() {
   endScreen.classList.remove("hidden");
   scoreSection.classList.replace("flex-between", "hidden");
   endScreen.append(startButton);
+  saveScoreToLocalStorage();
 
   score = 0;
   lives = 3;
@@ -163,4 +170,14 @@ function handleCountrySelection(event, countryOptions) {
     decreaseLives();
   }
   revealSolution(countryToGuessIndex);
+}
+
+function saveScoreToLocalStorage() {
+  const highscore = window.localStorage.getItem("highscore");
+
+  if (highscore && highscore <= score) {
+    window.localStorage.setItem("highscore", score);
+  } else {
+    window.localStorage.setItem("highscore", score);
+  }
 }

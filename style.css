@@ -56,6 +56,12 @@ p {
   margin-bottom: 1rem;
   animation: fadeIn forwards 1s;
 }
+#highscore-section {
+  font-size: 1.15rem;
+  text-align: center;
+  margin-top: 1rem;
+  animation: fadeIn forwards 1s;
+}
 
 .rules {
   margin: 0;
