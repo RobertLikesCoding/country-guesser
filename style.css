@@ -19,6 +19,7 @@
   --clr-primary-900: color-mix(in srgb, var(--clr-primary) 60%, black);
 
   --clr-success: #1f8d4a;
+  --clr-wrong: #8d1f1f;
 }
 
 html * {
@@ -123,6 +124,11 @@ p {
   pointer-events: none;
   background-color: var(--clr-success);
   border-color: var(--clr-success);
+}
+.wrong-answer {
+  pointer-events: none;
+  background-color: var(--clr-wrong);
+  border-color: var(--clr-wrong);
 }
 
 /* UTILITIES */

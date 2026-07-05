@@ -40,7 +40,7 @@ startButton.addEventListener("click", () => {
   endScreen.classList.add("hidden");
   nextRoundButton.hidden = true;
   optionButtons.forEach((btn) => {
-    btn.classList.remove("disabled", "solution");
+    btn.classList.remove("disabled", "solution", "wrong-answer");
   });
 
   startScreen.classList.add("hidden");
@@ -73,7 +73,7 @@ function revealSolution(solutionIndex) {
 
 function startNextRound() {
   optionButtons.forEach((btn) => {
-    btn.classList.remove("disabled", "solution");
+    btn.classList.remove("disabled", "solution", "wrong-answer");
   });
   initializeRound();
 
@@ -158,6 +158,7 @@ function handleCountrySelection(event, countryOptions) {
   if (selectedCountry === countryOptions[countryToGuessIndex].country.name) {
     increaseScore();
   } else {
+    event.target.classList.add("wrong-answer");
     decreaseScore();
     decreaseLives();
   }
