@@ -91,20 +91,6 @@ p {
   height: 3rem;
 }
 
-.fade-in {
-  animation: fadeIn forwards 1s;
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-    left: 500px;
-  }
-}
-
 .btn {
   background-color: var(--clr-primary);
   color: white;
@@ -139,6 +125,10 @@ p {
   border-color: var(--clr-wrong);
 }
 
+.no-lives {
+  color: red;
+}
+
 /* UTILITIES */
 
 .disabled {
@@ -170,4 +160,46 @@ p {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
+}
+
+/* ANIMATIONS */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+    left: 500px;
+  }
+}
+
+.fade-in {
+  animation: fadeIn forwards 1s;
+}
+
+@keyframes wiggle {
+  0%,
+  100% {
+    transform: rotate(0deg);
+    scale: 1;
+  }
+  20% {
+    transform: rotate(-8deg);
+  }
+  40% {
+    transform: rotate(7deg);
+    scale: 1.2;
+  }
+  60% {
+    transform: rotate(-5deg);
+  }
+  80% {
+    transform: rotate(3deg);
+    scale: 1;
+  }
+}
+
+.wiggle {
+  animation: wiggle 0.8s ease-in-out;
 }
