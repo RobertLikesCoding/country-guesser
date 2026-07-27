@@ -40,7 +40,7 @@ nextRoundButton.addEventListener("click", () => {
   startNextRound();
 });
 startButton.addEventListener("click", () => {
-  const highscore = window.localStorage.getItem("highscore");
+  const highscore = window.localStorage.getItem("guessHighscore");
   if (highscore) {
     highscoreSection.querySelector("small").textContent =
       `Personal Highscore: ${highscore}`;
@@ -90,18 +90,7 @@ function startNextRound() {
 }
 
 function increaseScore() {
-  score += 5;
-  scoreDisplay.textContent = `Score: ${score}`;
-}
-
-function decreaseScore() {
-  if (score == 0) return;
-
-  score -= 2;
-  if (score < 0) {
-    score = 0;
-  }
-
+  score += 1;
   scoreDisplay.textContent = `Score: ${score}`;
 }
 
@@ -169,17 +158,16 @@ function handleCountrySelection(event, countryOptions) {
     increaseScore();
   } else {
     event.target.classList.add("wrong-answer");
-    decreaseScore();
     decreaseLives();
   }
   revealSolution(countryToGuessIndex);
 }
 
 function saveScoreToLocalStorage() {
-  const highscore = window.localStorage.getItem("highscore");
-  !highscore && window.localStorage.setItem("highscore", score);
+  const highscore = window.localStorage.getItem("guessHighscore");
+  !highscore && window.localStorage.setItem("guessHighscore", score);
 
   if (score > highscore) {
-    window.localStorage.setItem("highscore", score);
+    window.localStorage.setItem("guessHighscore", score);
   }
 }
