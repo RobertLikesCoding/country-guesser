@@ -120,10 +120,11 @@ p {
   transition: all 200ms;
 }
 
-.btn:hover,
-.btn:active {
-  background-color: var(--clr-primary-800);
-  border-color: var(--clr-hover);
+@media (hover: hover) {
+  .btn:hover {
+    background-color: var(--clr-primary-800);
+    border-color: var(--clr-hover);
+  }
 }
 
 .solution {
@@ -131,6 +132,7 @@ p {
   background-color: var(--clr-success);
   border-color: var(--clr-success);
 }
+
 .wrong-answer {
   pointer-events: none;
   background-color: var(--clr-wrong);
