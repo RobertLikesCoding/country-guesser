@@ -15,6 +15,7 @@ const livesDisplay = document.getElementById("lives");
 const flagElement = document.getElementById("flag");
 const startButton = document.getElementById("start-btn");
 const nextRoundButton = document.getElementById("next-round-btn");
+const showResultsButton = document.getElementById("show-results-btn");
 const countryChoices = document.getElementById("country-choices");
 const optionButtons = [...document.getElementsByClassName("option")];
 const startScreen = document.getElementById("start-screen");
@@ -39,8 +40,11 @@ optionButtons.forEach((btn, index) => {
 nextRoundButton.addEventListener("click", () => {
   startNextRound();
 });
+showResultsButton.addEventListener("click", () => {
+  gameOver();
+});
 startButton.addEventListener("click", () => {
-  const highscore = window.localStorage.getItem("highscore");
+  const highscore = window.localStorage.getItem("guessHighscore");
   if (highscore) {
     highscoreSection.querySelector("small").textContent =
       `Personal Highscore: ${highscore}`;
@@ -57,6 +61,7 @@ startButton.addEventListener("click", () => {
   scoreDisplay.classList.add("fade-in");
   scoreDisplay.textContent = `Score: ${score}`;
   livesDisplay.classList.add("fade-in");
+  livesDisplay.classList.remove("wiggle", "no-lives");
   livesDisplay.textContent = `Lives: ${lives}`;
 
   initializeRound();
@@ -76,7 +81,9 @@ function revealSolution(solutionIndex) {
   solutionButton.classList.add("solution");
 
   flagElement.classList.remove("fade-in");
-  nextRoundButton.hidden = false;
+  lives > 0
+    ? (nextRoundButton.hidden = false)
+    : (showResultsButton.hidden = false);
 }
 
 function startNextRound() {
@@ -90,18 +97,7 @@ function startNextRound() {
 }
 
 function increaseScore() {
-  score += 5;
-  scoreDisplay.textContent = `Score: ${score}`;
-}
-
-function decreaseScore() {
-  if (score == 0) return;
-
-  score -= 2;
-  if (score < 0) {
-    score = 0;
-  }
-
+  score += 1;
   scoreDisplay.textContent = `Score: ${score}`;
 }
 
@@ -109,8 +105,8 @@ function decreaseLives() {
   lives--;
   livesDisplay.textContent = `Lives: ${lives}`;
 
-  if (lives <= 0) {
-    gameOver();
+  if (lives === 0) {
+    livesDisplay.classList.add("wiggle", "no-lives");
   }
 }
 
@@ -125,7 +121,7 @@ function gameOver() {
     text.textContent = `You have completed the game`;
   } else {
     heading.textContent = "Game Over";
-    text.textContent = "Try again and you'll eventually become a flagxpert!";
+    text.textContent = "Try again and you'll eventually become a Flagxpert!";
   }
   finalScoreDisplay.textContent = `Final score: ${finalScore}`;
 
@@ -169,17 +165,16 @@ function handleCountrySelection(event, countryOptions) {
     increaseScore();
   } else {
     event.target.classList.add("wrong-answer");
-    decreaseScore();
     decreaseLives();
   }
   revealSolution(countryToGuessIndex);
 }
 
 function saveScoreToLocalStorage() {
-  const highscore = window.localStorage.getItem("highscore");
-  !highscore && window.localStorage.setItem("highscore", score);
+  const highscore = window.localStorage.getItem("guessHighscore");
+  !highscore && window.localStorage.setItem("guessHighscore", score);
 
   if (score > highscore) {
-    window.localStorage.setItem("highscore", score);
+    window.localStorage.setItem("guessHighscore", score);
   }
 }
