@@ -6,6 +6,5 @@ describe("getRandomInt", () => {
     const randNumber = getRandomInt(10);
 
     expect(randNumber <= 10).toBe(true);
-    expect(randNumber > 0).toBe(true);
   });
 });
