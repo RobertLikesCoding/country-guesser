@@ -1,6 +1,9 @@
 name: Run Vitest
 
-on: [push]
+on:
+  push:
+    branches: ["main"]
+  pull_request:
 
 jobs:
   test:
@@ -11,7 +14,8 @@ jobs:
       - name: use Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "24"
+          node-version: "22"
+          cache: "npm"
       - name: Install dependencies
         run: npm ci
       - name: run tests
