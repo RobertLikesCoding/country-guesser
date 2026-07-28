@@ -47,9 +47,12 @@
         <div style="display: flex; gap: 0.5rem">
           <button id="show-results-btn" class="btn" hidden>Show Results</button>
         </div>
-        <small id="countries-counter" style="text-align: left"
-          >Countries left:
-        </small>
+        <div>
+          <small id="countries-counter" style="text-align: left"></small>
+          <div id="progress-bar">
+            <div id="progress-fill"></div>
+          </div>
+        </div>
       </section>
 
       <section id="end-screen" class="game-area hidden">
@@ -57,6 +60,7 @@
         <p></p>
         <h2></h2>
       </section>
+
       <section id="highscore-section">
         <small></small>
       </section>

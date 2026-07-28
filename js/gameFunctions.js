@@ -6,6 +6,7 @@ export function useCountries(list = countriesList) {
   let currentContinent;
   let currentOptions = [];
   let currentSolution = null;
+  const allCountriesCount = Object.values(countriesList).flat().length;
   resetRemainingCountries();
 
   function getCountryOptions() {
@@ -83,8 +84,12 @@ export function useCountries(list = countriesList) {
   }
 
   function getCountryCount() {
-    const countries = Object.values(remainingCountriesList);
-    return countries.flat().length;
+    const remainingCountries = Object.values(remainingCountriesList);
+    return allCountriesCount - remainingCountries.flat().length;
+  }
+
+  function progressInPercent(progressCount) {
+    return (progressCount / allCountriesCount) * 100;
   }
 
   return {
@@ -93,5 +98,6 @@ export function useCountries(list = countriesList) {
     resetRemainingCountries,
     setSolutionIndex,
     getCountryCount,
+    progressInPercent,
   };
 }

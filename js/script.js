@@ -8,6 +8,7 @@ const {
   resetRemainingCountries,
   setSolutionIndex,
   getCountryCount,
+  progressInPercent,
 } = useCountries();
 
 const scoreDisplay = document.getElementById("score");
@@ -24,6 +25,7 @@ const endScreen = document.getElementById("end-screen");
 const scoreSection = document.getElementById("score-section");
 const highscoreSection = document.getElementById("highscore-section");
 const countriesCounter = document.getElementById("countries-counter");
+const progressFill = document.getElementById("progress-fill");
 
 let score = 0;
 let lives = 3;
@@ -49,23 +51,26 @@ startButton.addEventListener("click", () => {
     highscoreSection.querySelector("small").textContent =
       `Personal Highscore: ${highscore}`;
   }
-  endScreen.classList.add("hidden");
-  nextRoundButton.hidden = true;
-  optionButtons.forEach((btn) => {
-    btn.classList.remove("disabled", "solution", "wrong-answer");
-  });
 
-  startScreen.classList.add("hidden");
-  gameScreen.classList.remove("hidden");
-  scoreSection.classList.replace("hidden", "flex-between");
-  scoreDisplay.classList.add("fade-in");
-  scoreDisplay.textContent = `Score: ${score}`;
-  livesDisplay.classList.add("fade-in");
-  livesDisplay.classList.remove("wiggle", "no-lives");
-  livesDisplay.textContent = `Lives: ${lives}`;
-
+  resetGameUI();
   initializeRound();
 });
+
+function initializeRound() {
+  countryOptions = getCountryOptions();
+  if (countryOptions.length === 0) {
+    return gameOver();
+  }
+
+  countryToGuessIndex = setSolutionIndex(countryOptions);
+
+  optionButtons.forEach((btn, index) => {
+    const country = countryOptions[index].country;
+    btn.textContent = country.name;
+  });
+
+  flagElement.textContent = countryOptions[countryToGuessIndex].country.flag;
+}
 
 function revealSolution(solutionIndex) {
   const solutionButton = optionButtons[solutionIndex];
@@ -137,27 +142,6 @@ function gameOver() {
   countryOptions = [];
 }
 
-function initializeRound() {
-  // updateRemainingCountries before starting the next round
-  const solution = countryOptions[countryToGuessIndex];
-  solution && updateRemainingCountries(solution);
-
-  countryOptions = getCountryOptions();
-  if (countryOptions.length === 0) {
-    return gameOver();
-  }
-
-  countryToGuessIndex = setSolutionIndex(countryOptions);
-
-  optionButtons.forEach((btn, index) => {
-    const country = countryOptions[index].country;
-    btn.textContent = country.name;
-  });
-
-  flagElement.textContent = countryOptions[countryToGuessIndex].country.flag;
-  countriesCounter.textContent = `Countries left: ${getCountryCount()}`;
-}
-
 function handleCountrySelection(event, countryOptions) {
   const selectedCountry = event.target.textContent;
 
@@ -168,6 +152,39 @@ function handleCountrySelection(event, countryOptions) {
     decreaseLives();
   }
   revealSolution(countryToGuessIndex);
+
+  // updateRemainingCountries before starting the next round
+  const solution = countryOptions[countryToGuessIndex];
+  solution && updateRemainingCountries(solution);
+
+  updateProgressBar();
+}
+
+function resetGameUI() {
+  endScreen.classList.add("hidden");
+  nextRoundButton.hidden = true;
+  optionButtons.forEach((btn) => {
+    btn.classList.remove("disabled", "solution", "wrong-answer");
+  });
+
+  startScreen.classList.add("hidden");
+  gameScreen.classList.remove("hidden");
+  scoreSection.classList.replace("hidden", "flex-between");
+  scoreDisplay.classList.add("fade-in");
+  scoreDisplay.textContent = `Score: ${score}`;
+  livesDisplay.classList.add("fade-in");
+  livesDisplay.classList.remove("wiggle", "no-lives");
+  livesDisplay.textContent = `Lives: ${lives}`;
+  updateProgressBar();
+}
+
+function updateProgressBar() {
+  const countryCount = getCountryCount();
+  countriesCounter.textContent = `Progress: ${countryCount}/196`;
+  progressFill.setAttribute(
+    "style",
+    `width: ${progressInPercent(countryCount)}%`,
+  );
 }
 
 function saveScoreToLocalStorage() {
