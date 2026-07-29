@@ -14,12 +14,13 @@ export function useCountries(list = countriesList) {
       return [];
     }
 
+    // reset options array
     currentOptions = [];
     const continents = Object.keys(remainingCountriesList);
-    // add country from remaining countries
+    // add solution country from remaining countries
     addToOptions(remainingCountriesList, true);
 
-    // other countries are added from the complete list
+    // other countries are added from the complete list so the options don't narrow down
     while (currentOptions.length < 3) {
       addToOptions(countriesList);
     }
