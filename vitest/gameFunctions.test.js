@@ -20,7 +20,7 @@ describe("useCountries", () => {
 
     it("removes solution country from remaining countries", () => {
       const originalLength = remainingCountriesList[solution.continent].length;
-      countries.getCountryOptions();
+      countries.createCurrentOptions();
       countries.updateRemainingCountries(solution);
 
       expect(remainingCountriesList[solution.continent]).not.toContainEqual(
@@ -42,7 +42,7 @@ describe("useCountries", () => {
 
       const countries = useCountries(minimalList);
       remainingCountriesList = countries.resetRemainingCountries();
-      countries.getCountryOptions();
+      countries.createCurrentOptions();
       countries.updateRemainingCountries(solution);
 
       expect(Object.keys(remainingCountriesList).length).toBe(1);
@@ -73,14 +73,15 @@ describe("useCountries", () => {
     });
   });
 
-  describe("getCountryOptions", () => {
+  describe("createCurrentOptions", () => {
     let countries;
     beforeEach(() => {
       countries = useCountries();
     });
 
     it("returns an object with three countries", () => {
-      const options = countries.getCountryOptions();
+      countries.createCurrentOptions();
+      const options = countries.getCurrentOptions();
 
       expect(options.length).toBe(3);
       expect(options[0]).toMatchObject({
@@ -93,21 +94,34 @@ describe("useCountries", () => {
     });
 
     it("returns no duplicate options", () => {
-      const options = countries.getCountryOptions();
+      countries.createCurrentOptions();
+      const options = countries.getCurrentOptions();
 
       const countryNames = options.map((c) => c.country.name);
       expect(countryNames.length).toEqual(new Set(countryNames).size);
     });
 
-    describe("when no countries remain", () => {
-      beforeEach(() => {
-        countries = useCountries({});
+    it("resets options to an empty array", () => {
+      const countries = useCountries({
+        Europe: [
+          { name: "Testland", flag: "🏳️" },
+          { name: "Otherland", flag: "🏳️" },
+          { name: "Thirdland", flag: "🏳️" },
+          { name: "Fourthland", flag: "🏳️" },
+        ],
       });
-      it("returns empty array", () => {
-        const options = countries.getCountryOptions();
 
-        expect(options).toEqual([]);
-      });
+      // exhaust all 4 countries, one solution per round
+      for (let i = 0; i < 4; i++) {
+        countries.createCurrentOptions();
+        const options = countries.getCurrentOptions();
+        const solutionIndex = countries.setSolutionIndex(options);
+        countries.updateRemainingCountries(options[solutionIndex]);
+      }
+
+      // now nothing left
+      countries.createCurrentOptions();
+      expect(countries.getCurrentOptions()).toEqual([]);
     });
   });
 
@@ -116,7 +130,8 @@ describe("useCountries", () => {
       const countries = useCountries();
       countries.resetRemainingCountries();
 
-      const options = countries.getCountryOptions();
+      countries.createCurrentOptions();
+      const options = countries.getCurrentOptions();
       const solutionIndex = countries.setSolutionIndex(options);
       const shuffledOptions = [...options];
       const [solutionOption] = shuffledOptions.splice(solutionIndex, 1);

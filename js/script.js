@@ -3,7 +3,8 @@ import { useCountries } from "./gameFunctions.js";
 import { getRandomInt } from "./utils.js";
 
 const {
-  getCountryOptions,
+  createCurrentOptions,
+  getCurrentOptions,
   updateRemainingCountries,
   resetRemainingCountries,
   setSolutionIndex,
@@ -32,11 +33,10 @@ let lives = 3;
 let randomCountry;
 let currentContinent;
 let countryToGuessIndex;
-let countryOptions = [];
 
 optionButtons.forEach((btn, index) => {
   btn.addEventListener("click", (event) => {
-    handleCountrySelection(event, countryOptions);
+    handleCountrySelection(event);
   });
 });
 nextRoundButton.addEventListener("click", () => {
@@ -57,7 +57,8 @@ startButton.addEventListener("click", () => {
 });
 
 function initializeRound() {
-  countryOptions = getCountryOptions();
+  createCurrentOptions();
+  let countryOptions = getCurrentOptions();
   if (countryOptions.length === 0) {
     return gameOver();
   }
@@ -139,10 +140,10 @@ function gameOver() {
   score = 0;
   lives = 3;
   resetRemainingCountries();
-  countryOptions = [];
 }
 
-function handleCountrySelection(event, countryOptions) {
+function handleCountrySelection(event) {
+  let countryOptions = getCurrentOptions();
   const selectedCountry = event.target.textContent;
 
   if (selectedCountry === countryOptions[countryToGuessIndex].country.name) {

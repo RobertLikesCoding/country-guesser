@@ -9,9 +9,10 @@ export function useCountries(list = countriesList) {
   const allCountriesCount = Object.values(countriesList).flat().length;
   resetRemainingCountries();
 
-  function getCountryOptions() {
+  function createCurrentOptions() {
     if (Object.keys(remainingCountriesList).length === 0) {
-      return [];
+      currentOptions = [];
+      return;
     }
 
     // reset options array
@@ -22,10 +23,13 @@ export function useCountries(list = countriesList) {
 
     // other countries are added from the complete list so the options don't narrow down
     while (currentOptions.length < 3) {
-      addToOptions(countriesList);
+      addToOptions(list);
     }
 
     currentOptions = shuffle(currentOptions);
+  }
+
+  function getCurrentOptions() {
     return currentOptions;
   }
 
@@ -59,13 +63,13 @@ export function useCountries(list = countriesList) {
     return (remainingCountriesList = { ...list });
   }
 
-  function addToOptions(countriesList, isSolution = false) {
-    const continents = Object.keys(countriesList);
+  function addToOptions(sourceList, isSolution = false) {
+    const continents = Object.keys(sourceList);
     currentContinent = continents[getRandomInt(continents.length)];
 
     const randomCountry =
-      countriesList[currentContinent][
-        getRandomInt(countriesList[currentContinent].length)
+      sourceList[currentContinent][
+        getRandomInt(sourceList[currentContinent].length)
       ];
 
     if (currentOptions.some((c) => c.country.name === randomCountry.name)) {
@@ -94,7 +98,8 @@ export function useCountries(list = countriesList) {
   }
 
   return {
-    getCountryOptions,
+    createCurrentOptions,
+    getCurrentOptions,
     updateRemainingCountries,
     resetRemainingCountries,
     setSolutionIndex,
