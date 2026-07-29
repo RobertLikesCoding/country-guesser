@@ -163,6 +163,7 @@ function handleCountrySelection(event, countryOptions) {
 function resetGameUI() {
   endScreen.classList.add("hidden");
   nextRoundButton.hidden = true;
+  showResultsButton.hidden = true;
   optionButtons.forEach((btn) => {
     btn.classList.remove("disabled", "solution", "wrong-answer");
   });
