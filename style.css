@@ -129,6 +129,12 @@ p {
   color: red;
 }
 
+#country-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
 #progress-bar {
   height: 0.5rem;
   width: 100%;
@@ -167,12 +173,6 @@ p {
 
 .text-align-left {
   text-align: left;
-}
-
-#country-choices {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
 }
 
 /* ANIMATIONS */

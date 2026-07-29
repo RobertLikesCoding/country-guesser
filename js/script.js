@@ -1,12 +1,11 @@
-import { countriesList } from "./countries.js";
 import { useCountries } from "./gameFunctions.js";
-import { getRandomInt } from "./utils.js";
 
 const {
-  getCountryOptions,
+  createCurrentOptions,
+  getCurrentOptions,
   updateRemainingCountries,
   resetRemainingCountries,
-  setSolutionIndex,
+  getSolutionIndex,
   getCountryCount,
   progressInPercent,
 } = useCountries();
@@ -29,14 +28,11 @@ const progressFill = document.getElementById("progress-fill");
 
 let score = 0;
 let lives = 3;
-let randomCountry;
-let currentContinent;
 let countryToGuessIndex;
-let countryOptions = [];
 
 optionButtons.forEach((btn, index) => {
   btn.addEventListener("click", (event) => {
-    handleCountrySelection(event, countryOptions);
+    handleCountrySelection(event);
   });
 });
 nextRoundButton.addEventListener("click", () => {
@@ -57,12 +53,13 @@ startButton.addEventListener("click", () => {
 });
 
 function initializeRound() {
-  countryOptions = getCountryOptions();
+  createCurrentOptions();
+  let countryOptions = getCurrentOptions();
   if (countryOptions.length === 0) {
     return gameOver();
   }
 
-  countryToGuessIndex = setSolutionIndex(countryOptions);
+  countryToGuessIndex = getSolutionIndex(countryOptions);
 
   optionButtons.forEach((btn, index) => {
     const country = countryOptions[index].country;
@@ -139,10 +136,10 @@ function gameOver() {
   score = 0;
   lives = 3;
   resetRemainingCountries();
-  countryOptions = [];
 }
 
-function handleCountrySelection(event, countryOptions) {
+function handleCountrySelection(event) {
+  let countryOptions = getCurrentOptions();
   const selectedCountry = event.target.textContent;
 
   if (selectedCountry === countryOptions[countryToGuessIndex].country.name) {
@@ -163,6 +160,7 @@ function handleCountrySelection(event, countryOptions) {
 function resetGameUI() {
   endScreen.classList.add("hidden");
   nextRoundButton.hidden = true;
+  showResultsButton.hidden = true;
   optionButtons.forEach((btn) => {
     btn.classList.remove("disabled", "solution", "wrong-answer");
   });
@@ -189,9 +187,8 @@ function updateProgressBar() {
 
 function saveScoreToLocalStorage() {
   const highscore = window.localStorage.getItem("guessHighscore");
-  !highscore && window.localStorage.setItem("guessHighscore", score);
 
-  if (score > highscore) {
+  if (score > Number(highscore || 0)) {
     window.localStorage.setItem("guessHighscore", score);
   }
 }
