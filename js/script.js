@@ -1,13 +1,11 @@
-import { countriesList } from "./countries.js";
 import { useCountries } from "./gameFunctions.js";
-import { getRandomInt } from "./utils.js";
 
 const {
   createCurrentOptions,
   getCurrentOptions,
   updateRemainingCountries,
   resetRemainingCountries,
-  setSolutionIndex,
+  getSolutionIndex,
   getCountryCount,
   progressInPercent,
 } = useCountries();
@@ -30,8 +28,6 @@ const progressFill = document.getElementById("progress-fill");
 
 let score = 0;
 let lives = 3;
-let randomCountry;
-let currentContinent;
 let countryToGuessIndex;
 
 optionButtons.forEach((btn, index) => {
@@ -63,7 +59,7 @@ function initializeRound() {
     return gameOver();
   }
 
-  countryToGuessIndex = setSolutionIndex(countryOptions);
+  countryToGuessIndex = getSolutionIndex(countryOptions);
 
   optionButtons.forEach((btn, index) => {
     const country = countryOptions[index].country;
@@ -191,9 +187,8 @@ function updateProgressBar() {
 
 function saveScoreToLocalStorage() {
   const highscore = window.localStorage.getItem("guessHighscore");
-  !highscore && window.localStorage.setItem("guessHighscore", score);
 
-  if (score > highscore) {
+  if (score > Number(highscore || 0)) {
     window.localStorage.setItem("guessHighscore", score);
   }
 }

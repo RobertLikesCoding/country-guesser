@@ -115,7 +115,7 @@ describe("useCountries", () => {
       for (let i = 0; i < 4; i++) {
         countries.createCurrentOptions();
         const options = countries.getCurrentOptions();
-        const solutionIndex = countries.setSolutionIndex(options);
+        const solutionIndex = countries.getSolutionIndex(options);
         countries.updateRemainingCountries(options[solutionIndex]);
       }
 
@@ -125,19 +125,19 @@ describe("useCountries", () => {
     });
   });
 
-  describe("setSolutionIndex", () => {
+  describe("getSolutionIndex", () => {
     it("returns the index of the selected solution after shuffling", () => {
       const countries = useCountries();
       countries.resetRemainingCountries();
 
       countries.createCurrentOptions();
       const options = countries.getCurrentOptions();
-      const solutionIndex = countries.setSolutionIndex(options);
+      const solutionIndex = countries.getSolutionIndex(options);
       const shuffledOptions = [...options];
       const [solutionOption] = shuffledOptions.splice(solutionIndex, 1);
       shuffledOptions.push(solutionOption);
 
-      expect(countries.setSolutionIndex(shuffledOptions)).toBe(2);
+      expect(countries.getSolutionIndex(shuffledOptions)).toBe(2);
     });
   });
 });

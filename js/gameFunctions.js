@@ -49,7 +49,7 @@ export function useCountries(list = countriesList) {
     }
   }
 
-  function setSolutionIndex(countryOptions) {
+  function getSolutionIndex(countryOptions) {
     if (!currentSolution) {
       return -1;
     }
@@ -102,7 +102,7 @@ export function useCountries(list = countriesList) {
     getCurrentOptions,
     updateRemainingCountries,
     resetRemainingCountries,
-    setSolutionIndex,
+    getSolutionIndex,
     getCountryCount,
     progressInPercent,
   };
